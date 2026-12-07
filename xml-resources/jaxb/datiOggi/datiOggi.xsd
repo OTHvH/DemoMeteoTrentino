@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema attributeFormDefault="unqualified"
+           elementFormDefault="qualified"
+           targetNamespace="http://www.meteotrentino.it/"
+           xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="datiOggi">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="data" type="xs:string"/>
+        <xs:element name="tmin" type="xs:double"/>
+        <xs:element name="tmax" type="xs:double"/>
+        <xs:element name="rain" type="xs:double"/>
+        <xs:element name="temperature" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="temperatura_aria" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="data" type="xs:dateTime"/>
+                    <xs:element name="temperatura" type="xs:double"/>
+                  </xs:sequence>
+                  <xs:attribute name="UM" type="xs:string"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="precipitazioni" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="precipitazione" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="data" type="xs:dateTime"/>
+                    <xs:element name="pioggia" type="xs:double"/>
+                  </xs:sequence>
+                  <xs:attribute name="UM" type="xs:string"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="venti" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="vento_al_suolo" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="data" type="xs:dateTime"/>
+                    <xs:element name="v" type="xs:double"/>
+                    <xs:element name="vmax" type="xs:double"/>
+                    <xs:element name="d" type="xs:int"/>
+                  </xs:sequence>
+                  <xs:attribute name="UM_VV" type="xs:string"/>
+                  <xs:attribute name="UM_VVMAX" type="xs:string"/>
+                  <xs:attribute name="UM_DV" type="xs:string"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="radiazione" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="radiazioneglobale" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="data" type="xs:dateTime"/>
+                    <xs:element name="rsg" type="xs:int"/>
+                  </xs:sequence>
+                  <xs:attribute name="UM" type="xs:string"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="umidita_relativa" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="umidita_relativa" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="data" type="xs:dateTime"/>
+                    <xs:element name="rh" type="xs:int"/>
+                  </xs:sequence>
+                  <xs:attribute name="UM" type="xs:string"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

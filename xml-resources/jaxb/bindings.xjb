@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jaxb:bindings xmlns:jaxb="http://java.sun.com/xml/ns/jaxb"
+               xmlns:xs="http://www.w3.org/2001/XMLSchema"
+               version="2.1">
+    <!-- The wrapper and each reading have the same XML name.
+         Give the inner Java class a distinct name without changing the XML. -->
+    <jaxb:bindings schemaLocation="datiOggi/datiOggi.xsd" node="/xs:schema">
+        <jaxb:bindings node="//xs:element[@name='umidita_relativa']//xs:element[@name='umidita_relativa']/xs:complexType">
+            <jaxb:class name="HumidityReading"/>
+        </jaxb:bindings>
+    </jaxb:bindings>
+</jaxb:bindings>

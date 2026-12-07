@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog" prefer="system">
+    <system systemId="file:/C:/Lavoro-Temp/netbeans12/DemoMeteoTrentino/stazioni.xsd" uri="xml-resources/jaxb/genera/stazioni.xsd"/>
+    <system systemId="file:/C:/Users/utente/Desktop/SCUOLA%20PIETRO/DemoMeteoTrentino/datiOggi.xsd" uri="xml-resources/jaxb/datiOggi/datiOggi.xsd"/>
+</catalog>
